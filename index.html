@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="envelope">
+            <div class="cover">
+                <div class="flap"></div>
+                <div class="text">Click to Open ✉️</div>
+            </div>
+            <div class="letter"></div>
+        </div>
+    </div>
+    
+    <div class="full-card">
+        <div class="card-content">
+            <button class="close-button">×</button>
+            <h1>Hey Crystal!</h1>
+            <p>You have been working really hard and long lately</p>
+            <p class="wish">So I'm here to wish you well and to hope you feel better soon</p>
+            <p class="hope">Drink a lot of warm drinks like tea with honey (no iced coffee lol)</p>
+            <p class="hope">Wear warm clothing and get lots of rest</p>
+            
+            <p class="message">The best gift you can give me is a White Monster(kidding) :P</p>
+            <p class="korean">웃음은 최고의 명약이다.</p>
+            <div class="sparkles">
+                <span>🌟</span>
+                <span>✨</span>
+                <span>⭐</span>
+            </div>
+            <div class="dog-container">
+                <img id="dogImage" class="dog-image" alt="Click for a new puppy!" src="">
+                <p class="dog-hint">✨ Click the picture for more! ✨</p>
+            </div>
+            
+        </div>
+    </div>
+    <script>
+        document.querySelector('.envelope').addEventListener('click', function() {
+            this.classList.add('open');
+            requestAnimationFrame(() => {
+                document.querySelector('.full-card').classList.add('visible');
+                fetchDogImage(); // Fetch first dog image when card opens
+            });
+        });
+
+        document.querySelector('.close-button').addEventListener('click', function(e) {
+            e.stopPropagation();
+            const fullCard = document.querySelector('.full-card');
+            fullCard.classList.add('closing');
+            setTimeout(() => {
+                fullCard.classList.remove('visible', 'closing');
+                document.querySelector('.envelope').classList.remove('open');
+            }, 400);
+        });
+
+        async function fetchDogImage() {
+            const dogImage = document.getElementById('dogImage');
+            
+            try {
+                dogImage.style.opacity = '0.5';
+                const response = await fetch('https://dog.ceo/api/breeds/image/random');
+                const data = await response.json();
+                
+                dogImage.src = data.message;
+                dogImage.onload = () => {
+                    dogImage.style.opacity = '1';
+                };
+            } catch (error) {
+                console.error('Error fetching dog image:', error);
+                dogImage.style.opacity = '1';
+            }
+        }
+
+        // Add click event for the image itself
+        document.getElementById('dogImage').addEventListener('click', fetchDogImage);
+    </script>
+</body>
+</html>
+</body>
+</html>
+</body>
+</html>
